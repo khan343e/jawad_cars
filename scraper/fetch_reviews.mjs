@@ -22,38 +22,6 @@ function saveJson({ rating, totalReviewCount, reviews, googleMapsUrl }) {
   console.log(`Saved ${reviews.length} live reviews to reviews.json.`);
 }
 
-async function fetchViaPlacesApi(apiKey) {
-  console.log("Fetching live reviews via Google Places API (New)...");
-  const res = await fetch(
-    `https://places.googleapis.com/v1/places/${encodeURIComponent(PLACE_ID)}`,
-    {
-      headers: {
-        "Content-Type": "application/json",
-        "X-Goog-Api-Key": apiKey,
-        "X-Goog-FieldMask": "displayName,rating,userRatingCount,reviews,googleMapsUri"
-      }
-    }
-  );
-  if (!res.ok) throw new Error(`Places API HTTP ${res.status}`);
-  const data = await res.json();
-  const reviews = (data.reviews || []).map((r, i) => ({
-    id: `gapi-${i}-${Date.now()}`,
-    authorName: r.authorAttribution?.displayName || "Google Reviewer",
-    authorPhoto: r.authorAttribution?.photoUri || "",
-    rating: r.rating || 5,
-    relativeTime: r.relativePublishTimeDescription || "Recently",
-    text: r.text?.text || r.originalText?.text || "",
-    authorUri: r.authorAttribution?.uri || data.googleMapsUri || MAPS_URL
-  }));
-  if (!reviews.length) throw new Error("Places API returned 0 reviews.");
-  saveJson({
-    rating: data.rating,
-    totalReviewCount: data.userRatingCount,
-    googleMapsUrl: data.googleMapsUri,
-    reviews
-  });
-}
-
 async function fetchViaPlaywright() {
   const browser = await chromium.launch({
     headless: true,
@@ -74,7 +42,6 @@ async function fetchViaPlaywright() {
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
     });
 
-    // Pre-accept Google consent cookie so EU consent screen doesn't block headless Chromium
     await context.addCookies([
       {
         name: "CONSENT",
@@ -98,9 +65,8 @@ async function fetchViaPlaywright() {
     console.log("Opening Pearl Cars on Google Maps...");
     await page.goto(MAPS_URL, { waitUntil: "domcontentloaded", timeout: 60000 });
     await page.waitForTimeout(4500);
-    console.log("Loaded page title:", await page.title());
 
-    // Dismiss any remaining consent button
+    // Dismiss any consent overlay if present
     const consentBtn = page
       .locator('button[aria-label="Accept all"], button:has-text("Accept all"), button:has-text("Reject all")')
       .first();
@@ -120,29 +86,23 @@ async function fetchViaPlaywright() {
     });
     console.log("Detected summary:", summary);
 
-    // Click Reviews tab (try multiple selectors)
+    // Open Reviews tab
     const tabSelectors = [
       'button[role="tab"]:has-text("Reviews")',
       'button[aria-label*="Reviews"]',
       'button.HHrUdb'
     ];
-    let openedReviews = false;
     for (const sel of tabSelectors) {
       const el = page.locator(sel).first();
       if (await el.isVisible().catch(() => false)) {
         await el.click().catch(() => {});
-        openedReviews = true;
-        console.log("Opened Reviews tab using:", sel);
+        console.log("Opened Reviews tab via:", sel);
         await page.waitForTimeout(3500);
         break;
       }
     }
 
-    if (!openedReviews) {
-      console.log("Warning: Reviews tab button not visible (Google may be showing Limited View on this IP).");
-    }
-
-    // Sort by Newest if available
+    // Sort by Newest
     const sortBtn = page.locator('button[aria-label*="Sort"], button:has-text("Sort")').first();
     if (await sortBtn.isVisible().catch(() => false)) {
       await sortBtn.click().catch(() => {});
@@ -154,47 +114,63 @@ async function fetchViaPlaywright() {
       }
     }
 
-    // Scroll until ALL reviews stop loading
+    // Hover inside the left Reviews sidebar so mouse-wheel events scroll the reviews feed
+    const firstCard = page.locator("div.jftiEf").first();
+    const box = await firstCard.boundingBox().catch(() => null);
+    const hoverX = box ? box.x + box.width / 2 : 240;
+    const hoverY = box ? Math.min(box.y + 80, 600) : 500;
+    await page.mouse.move(hoverX, hoverY);
+
+    // Scroll aggressively until ALL reviews are loaded
     let prevCount = 0;
     let stableRounds = 0;
-    for (let i = 0; i < 30; i++) {
-      const count = await page.evaluate(() => {
-        const cards = document.querySelectorAll("div.jftiEf, div[data-review-id]");
-        let scroller = document.querySelector("div.m6QErb.DxyBCb.kA9KIf.dS8AEf");
-        if (!scroller && cards.length) {
-          let p = cards[0].parentElement;
-          while (p) {
-            if (p.scrollHeight > p.clientHeight + 20) {
-              scroller = p;
-              break;
-            }
-            p = p.parentElement;
+    const targetCount = summary.totalReviewCount || 100;
+
+    for (let i = 0; i < 40; i++) {
+      // 1) Real mouse wheel scroll inside the sidebar
+      await page.mouse.wheel(0, 3000);
+      await page.waitForTimeout(500);
+
+      // 2) Scroll every scrollable m6QErb container + bring the last review card into view
+      const currentCount = await page.evaluate(() => {
+        document.querySelectorAll("div.m6QErb").forEach((el) => {
+          if (el.scrollHeight > el.clientHeight + 20) {
+            el.scrollTop = el.scrollHeight;
           }
+        });
+        const cards = document.querySelectorAll("div.jftiEf");
+        if (cards.length) {
+          cards[cards.length - 1].scrollIntoView({ behavior: "instant", block: "end" });
         }
-        if (scroller) scroller.scrollTop = scroller.scrollHeight;
         return cards.length;
       });
-      if (count > prevCount) {
-        prevCount = count;
+
+      console.log(`Scroll round ${i + 1}: ${currentCount} reviews loaded`);
+
+      if (currentCount >= targetCount && targetCount > 0) {
+        break;
+      }
+
+      if (currentCount > prevCount) {
+        prevCount = currentCount;
         stableRounds = 0;
       } else {
         stableRounds += 1;
-        if (stableRounds >= 3 && count > 0) break;
+        if (stableRounds >= 5 && currentCount > 0) break;
       }
-      await page.waitForTimeout(1200);
+      await page.waitForTimeout(1500);
     }
 
-    // Expand every "More" button so complete text is captured
-    await page.evaluate(() => {
-      document
-        .querySelectorAll('button.w8nwRe, button.kyuRq, div.jftiEf button[aria-expanded="false"]')
-        .forEach((b) => {
-          if (/more/i.test(b.textContent || "")) b.click();
-        });
-    });
-    await page.waitForTimeout(1200);
+    // Click EVERY "More" button so all reviews have complete, untruncated text
+    const moreButtons = page.locator('div.jftiEf button.w8nwRe, div.jftiEf button.kyuRq');
+    const moreCount = await moreButtons.count().catch(() => 0);
+    console.log(`Expanding ${moreCount} truncated reviews...`);
+    for (let i = 0; i < moreCount; i++) {
+      await moreButtons.nth(i).click().catch(() => {});
+    }
+    await page.waitForTimeout(1500);
 
-    // Extract all complete reviews
+    // Extract ALL complete reviews
     const reviews = await page.evaluate((mapsUrl) => {
       const cards = Array.from(document.querySelectorAll("div.jftiEf"));
       const seen = new Set();
@@ -226,9 +202,7 @@ async function fetchViaPlaywright() {
 
     console.log(`Extracted ${reviews.length} complete live reviews.`);
     if (!reviews.length) {
-      throw new Error(
-        "Google Maps returned 0 reviews to GitHub's datacenter IP (Limited View / bot block)."
-      );
+      throw new Error("0 reviews extracted from Google Maps.");
     }
 
     saveJson({
@@ -242,16 +216,7 @@ async function fetchViaPlaywright() {
   }
 }
 
-async function main() {
-  const apiKey = (process.env.GOOGLE_API_KEY || "").trim();
-  if (apiKey) {
-    await fetchViaPlacesApi(apiKey);
-  } else {
-    await fetchViaPlaywright();
-  }
-}
-
-main().catch((err) => {
+fetchViaPlaywright().catch((err) => {
   console.error("SYNC FAILED:", err.message);
   process.exit(1);
 });
