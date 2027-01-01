@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pearl Cars — Self-Hosted Real Google Reviews Marquee</title>
+  <title>Pearl Cars — Live Google Reviews Marquee</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     /* =========================================================================
-       PEARL CARS — 100% SELF-OWNED GOOGLE REVIEWS RTL MARQUEE
-       Reads live reviews automatically from ./reviews.json (synced 24/7 by GitHub).
-       Zero third-party widgets. Zero API keys. Zero watermarks.
+       PEARL CARS — 100% LIVE GOOGLE REVIEWS INFINITE RTL MARQUEE
+       Zero predefined reviews. Loads ALL complete reviews live from ./reviews.json
+       synced automatically 24/7 by GitHub Actions.
        ========================================================================= */
     :root {
       --pc-bg: #f8fafc;
@@ -22,7 +22,7 @@
       --pc-border: #e5e7eb;
       --pc-border-hover: #cbd5e1;
       --pc-text-primary: #111827;
-      --pc-text-secondary: #4b5563;
+      --pc-text-secondary: #374151;
       --pc-text-muted: #6b7280;
       --pc-accent: #1a73e8;
       --pc-accent-hover: #1557b0;
@@ -35,8 +35,7 @@
       --pc-pill-active-bg: #0f172a;
       --pc-pill-active-text: #ffffff;
       --pc-fade-color: #f8fafc;
-      --pc-modal-backdrop: rgba(15, 23, 42, 0.56);
-      --marquee-duration: 42s;
+      --marquee-duration: 50s;
       --card-gap: 20px;
     }
 
@@ -60,7 +59,6 @@
       --pc-pill-active-bg: #f8fafc;
       --pc-pill-active-text: #0f172a;
       --pc-fade-color: #0b0f19;
-      --pc-modal-backdrop: rgba(2, 6, 23, 0.78);
     }
 
     *, *::before, *::after {
@@ -85,10 +83,9 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: clamp(28px, 4.5vw, 56px) 0;
+      padding: clamp(24px, 4vw, 48px) 0;
       background-color: var(--pc-bg);
       background-image: var(--pc-bg-accent);
-      transition: background-color 0.25s ease;
     }
 
     .pc-container {
@@ -100,16 +97,7 @@
 
     /* ---------------- Header ---------------- */
     .pc-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .pc-brand-block {
-      max-width: 680px;
+      margin-bottom: 20px;
     }
 
     .pc-eyebrow {
@@ -138,12 +126,11 @@
     }
 
     .pc-title {
-      margin: 0 0 8px 0;
-      font-size: clamp(24px, 3.4vw, 38px);
+      margin: 0 0 6px 0;
+      font-size: clamp(24px, 3.2vw, 36px);
       font-weight: 800;
       letter-spacing: -0.025em;
       line-height: 1.15;
-      color: var(--pc-text-primary);
     }
 
     .pc-title span {
@@ -158,9 +145,8 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--pc-text-muted);
-      line-height: 1.5;
     }
 
     .pc-address svg {
@@ -168,7 +154,7 @@
       color: var(--pc-accent);
     }
 
-    /* ---------------- Google Summary Bar ---------------- */
+    /* ---------------- Summary Bar ---------------- */
     .pc-summary-bar {
       display: flex;
       flex-wrap: wrap;
@@ -178,16 +164,9 @@
       background: var(--pc-surface);
       border: 1px solid var(--pc-border);
       border-radius: 18px;
-      padding: 16px 22px;
-      margin-bottom: 26px;
+      padding: 15px 22px;
+      margin-bottom: 24px;
       box-shadow: var(--pc-shadow-card);
-    }
-
-    .pc-summary-left {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 16px;
     }
 
     .pc-google-badge {
@@ -197,9 +176,9 @@
     }
 
     .pc-google-logo-wrap {
-      width: 46px;
-      height: 46px;
-      border-radius: 13px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       background: var(--pc-pill-bg);
       display: flex;
       align-items: center;
@@ -220,11 +199,9 @@
     }
 
     .pc-rating-score {
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 800;
-      letter-spacing: -0.02em;
       line-height: 1;
-      color: var(--pc-text-primary);
     }
 
     .pc-stars {
@@ -252,7 +229,6 @@
 
     .pc-rating-sub strong {
       color: var(--pc-text-primary);
-      font-weight: 600;
     }
 
     .pc-summary-actions {
@@ -275,13 +251,11 @@
       text-decoration: none;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
       white-space: nowrap;
     }
 
-    .pc-btn:active {
-      transform: scale(0.98);
-    }
+    .pc-btn:active { transform: scale(0.98); }
 
     .pc-btn-primary {
       background: var(--pc-accent);
@@ -289,10 +263,7 @@
       box-shadow: 0 4px 12px rgba(26, 115, 232, 0.25);
     }
 
-    .pc-btn-primary:hover {
-      background: var(--pc-accent-hover);
-      box-shadow: 0 6px 16px rgba(26, 115, 232, 0.34);
-    }
+    .pc-btn-primary:hover { background: var(--pc-accent-hover); }
 
     .pc-btn-secondary {
       background: var(--pc-pill-bg);
@@ -300,9 +271,7 @@
       border-color: var(--pc-border);
     }
 
-    .pc-btn-secondary:hover {
-      border-color: var(--pc-border-hover);
-    }
+    .pc-btn-secondary:hover { border-color: var(--pc-border-hover); }
 
     /* ---------------- Infinite RTL Marquee ---------------- */
     .pc-marquee-viewport {
@@ -318,10 +287,9 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      width: clamp(28px, 6.5vw, 108px);
+      width: clamp(24px, 6vw, 96px);
       z-index: 3;
       pointer-events: none;
-      transition: background 0.25s ease;
     }
 
     .pc-marquee-viewport::before {
@@ -356,17 +324,13 @@
     }
 
     @keyframes pc-marquee-rtl {
-      0% {
-        transform: translate3d(0, 0, 0);
-      }
-      100% {
-        transform: translate3d(-50%, 0, 0);
-      }
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
     }
 
-    /* ---------------- Authentic Google Review Card ---------------- */
+    /* ---------------- Authentic Google Review Card (FULL COMPLETE TEXT) ---------------- */
     .g-review-card {
-      width: clamp(290px, 82vw, 360px);
+      width: clamp(300px, 84vw, 375px);
       background: var(--pc-surface);
       border: 1px solid var(--pc-border);
       border-radius: 16px;
@@ -374,9 +338,9 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       box-shadow: var(--pc-shadow-card);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.25s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
       flex-shrink: 0;
     }
 
@@ -422,9 +386,7 @@
       display: block;
     }
 
-    .g-author-info {
-      min-width: 0;
-    }
+    .g-author-info { min-width: 0; }
 
     .g-author-name-row {
       display: flex;
@@ -465,6 +427,7 @@
       display: flex;
       align-items: center;
       gap: 2px;
+      margin-top: 10px;
     }
 
     .g-card-stars .pc-star-svg {
@@ -472,38 +435,21 @@
       height: 16px;
     }
 
+    /* Full complete review text — NO line clamping / truncation */
     .g-review-body {
       flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
+      margin-top: 10px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 4px;
     }
 
     .g-review-text {
       margin: 0;
-      font-size: 14px;
+      font-size: 13.8px;
       line-height: 1.6;
       color: var(--pc-text-secondary);
-      display: -webkit-box;
-      -webkit-line-clamp: 4;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .g-read-more {
-      background: none;
-      border: none;
-      padding: 0;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--pc-accent);
-      cursor: pointer;
-    }
-
-    .g-read-more:hover {
-      text-decoration: underline;
+      white-space: pre-line;
     }
 
     .g-card-footer {
@@ -523,11 +469,33 @@
       color: var(--pc-text-muted);
       text-decoration: none;
       font-weight: 500;
-      transition: color 0.15s ease;
     }
 
-    .g-posted-link:hover {
-      color: var(--pc-accent);
+    .g-posted-link:hover { color: var(--pc-accent); }
+
+    /* Empty / Waiting State */
+    .pc-empty-state {
+      max-width: 680px;
+      margin: 12px auto 24px auto;
+      padding: 28px 24px;
+      text-align: center;
+      background: var(--pc-surface);
+      border: 1px dashed var(--pc-border-hover);
+      border-radius: 18px;
+      box-shadow: var(--pc-shadow-card);
+    }
+
+    .pc-empty-state h2 {
+      margin: 0 0 8px 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .pc-empty-state p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--pc-text-secondary);
     }
 
     /* ---------------- Bottom Control Strip ---------------- */
@@ -557,13 +525,13 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #10b981;
+      background: #f59e0b;
       flex-shrink: 0;
     }
 
     .pc-status-dot.is-live {
-      background: #1a73e8;
-      box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.22);
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
     }
 
     .pc-control-group {
@@ -593,7 +561,6 @@
       padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background-color 0.16s ease, color 0.16s ease;
     }
 
     .pc-seg-btn.is-active {
@@ -614,92 +581,6 @@
       padding: 7px 14px;
       border-radius: 999px;
       cursor: pointer;
-      transition: border-color 0.16s ease, background-color 0.16s ease;
-    }
-
-    .pc-icon-btn:hover {
-      border-color: var(--pc-border-hover);
-    }
-
-    /* ---------------- Full Review Modal ---------------- */
-    .pc-modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: var(--pc-modal-backdrop);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 1000;
-    }
-
-    .pc-modal-overlay.is-open {
-      display: flex;
-    }
-
-    .pc-modal {
-      width: 100%;
-      max-width: 520px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: var(--pc-surface-elevated);
-      border: 1px solid var(--pc-border);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
-      animation: pc-modal-in 0.18s ease-out;
-    }
-
-    @keyframes pc-modal-in {
-      from { opacity: 0; transform: translateY(8px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .pc-modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .pc-modal-title {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--pc-text-primary);
-    }
-
-    .pc-close-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--pc-border);
-      background: var(--pc-pill-bg);
-      color: var(--pc-text-primary);
-      font-size: 18px;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .pc-modal-body-text {
-      margin: 14px 0 0 0;
-      font-size: 14.5px;
-      line-height: 1.7;
-      color: var(--pc-text-secondary);
-      white-space: pre-line;
-    }
-
-    .pc-modal-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 10px;
-      margin-top: 18px;
     }
 
     .pc-toast {
@@ -730,91 +611,83 @@
       .pc-summary-actions { width: 100%; }
       .pc-summary-actions .pc-btn { flex: 1; }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      .pc-marquee-track { animation-duration: 120s; }
-    }
   </style>
 </head>
 <body>
-  <section class="pc-reviews-section" id="pearlCarsReviews" aria-label="Pearl Cars Google Reviews">
+  <section class="pc-reviews-section" id="pearlCarsReviews" aria-label="Pearl Cars Live Google Reviews">
     <div class="pc-container">
       <header class="pc-header">
-        <div class="pc-brand-block">
-          <div class="pc-eyebrow">
-            <span class="pc-eyebrow-dot" aria-hidden="true"></span>
-            Real Verified Google Reviews &bull; 24/7 Self-Hosted Sync
-          </div>
-          <h1 class="pc-title">Trusted by Drivers at <span>Pearl Cars</span></h1>
-          <p class="pc-address">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-              <circle cx="12" cy="10" r="3"></circle>
-            </svg>
-            <span id="businessAddress">Windmill View, Windmillhill, Dublin 24, D24 NWY9, Ireland</span>
-          </p>
+        <div class="pc-eyebrow">
+          <span class="pc-eyebrow-dot" aria-hidden="true"></span>
+          100% Live Google Reviews &bull; Auto-Synced 24/7
         </div>
+        <h1 class="pc-title">Trusted by Drivers at <span>Pearl Cars</span></h1>
+        <p class="pc-address">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span>Windmill View, Windmillhill, Dublin 24, D24 NWY9, Ireland</span>
+        </p>
       </header>
 
       <div class="pc-summary-bar">
-        <div class="pc-summary-left">
-          <div class="pc-google-badge">
-            <div class="pc-google-logo-wrap" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24">
-                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
-                <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
-                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
-              </svg>
+        <div class="pc-google-badge">
+          <div class="pc-google-logo-wrap" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+            </svg>
+          </div>
+          <div class="pc-rating-meta">
+            <div class="pc-rating-row">
+              <span class="pc-rating-score" id="summaryRating">--</span>
+              <div class="pc-stars" id="summaryStars" aria-label="Google Rating"></div>
             </div>
-            <div class="pc-rating-meta">
-              <div class="pc-rating-row">
-                <span class="pc-rating-score" id="summaryRating">5.0</span>
-                <div class="pc-stars" id="summaryStars" aria-label="5.0 out of 5 stars"></div>
-              </div>
-              <div class="pc-rating-sub">
-                Excellent on Google &bull; Based on <strong id="summaryCount">13</strong> reviews
-              </div>
+            <div class="pc-rating-sub">
+              Google Rating &bull; Based on <strong id="summaryCount">0</strong> live reviews
             </div>
           </div>
         </div>
 
         <div class="pc-summary-actions">
           <a
-            id="writeReviewLink"
             class="pc-btn pc-btn-primary"
             href="https://search.google.com/local/writereview?placeid=ChIJEbnnx6p3Z0gRoxcr4cvgTWo"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 20h9"></path>
-              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-            </svg>
             Write a Review
           </a>
           <button type="button" class="pc-btn pc-btn-secondary" id="refreshReviewsBtn">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="23 4 23 10 17 10"></polyline>
-              <polyline points="1 20 1 14 7 14"></polyline>
-              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
-            </svg>
-            Refresh Feed
+            Refresh Live Feed
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Full-Bleed Infinite Right-to-Left Marquee -->
-    <div class="pc-marquee-viewport" id="marqueeViewport" aria-label="Scrolling customer reviews">
+    <!-- Live Marquee Viewport -->
+    <div class="pc-marquee-viewport" id="marqueeViewport" aria-label="Scrolling Google reviews">
       <div class="pc-marquee-track" id="marqueeTrack"></div>
+    </div>
+
+    <!-- Empty / Loading State (shown ONLY when reviews.json has not synced yet) -->
+    <div class="pc-container" id="emptyStateWrap" style="display:none;">
+      <div class="pc-empty-state">
+        <h2 id="emptyStateTitle">Waiting for First Live GitHub Sync</h2>
+        <p id="emptyStateText">
+          Zero predefined reviews are hardcoded here. Open your GitHub repository &rarr; <strong>Actions</strong> &rarr; <strong>Auto Sync Pearl Cars Google Reviews</strong> &rarr; click <strong>Run workflow</strong> to fetch all live Google reviews into <code>reviews.json</code>.
+        </p>
+      </div>
     </div>
 
     <div class="pc-container">
       <div class="pc-controls-bar">
-        <div class="pc-status-pill" id="dataSourcePill">
+        <div class="pc-status-pill">
           <span class="pc-status-dot" id="dataSourceDot" aria-hidden="true"></span>
-          <span id="dataSourceLabel">Real Pearl Cars Google Reviews &bull; 9 loaded</span>
+          <span id="dataSourceLabel">Loading live reviews from reviews.json...</span>
         </div>
 
         <div class="pc-control-group">
@@ -824,12 +697,12 @@
           </button>
 
           <div class="pc-segmented" role="group" aria-label="Marquee speed">
-            <button type="button" class="pc-seg-btn" data-speed="65">Slow</button>
-            <button type="button" class="pc-seg-btn is-active" data-speed="42">Normal</button>
-            <button type="button" class="pc-seg-btn" data-speed="24">Fast</button>
+            <button type="button" class="pc-seg-btn" data-speed="80">Slow</button>
+            <button type="button" class="pc-seg-btn is-active" data-speed="50">Normal</button>
+            <button type="button" class="pc-seg-btn" data-speed="28">Fast</button>
           </div>
 
-          <button type="button" class="pc-icon-btn" id="toggleThemeBtn" aria-label="Switch color theme">
+          <button type="button" class="pc-icon-btn" id="toggleThemeBtn" aria-label="Switch theme">
             <span id="themeIcon" aria-hidden="true">&#9790;</span>
             <span id="themeText">Dark</span>
           </button>
@@ -838,24 +711,6 @@
     </div>
   </section>
 
-  <!-- Full Review Modal -->
-  <div class="pc-modal-overlay" id="reviewModalOverlay" role="dialog" aria-modal="true" aria-labelledby="reviewModalAuthor">
-    <div class="pc-modal">
-      <div class="pc-modal-header">
-        <h2 class="pc-modal-title" id="reviewModalAuthor">Customer Review</h2>
-        <button type="button" class="pc-close-btn" id="closeReviewModalBtn" aria-label="Close review">&times;</button>
-      </div>
-      <div id="reviewModalMeta"></div>
-      <p class="pc-modal-body-text" id="reviewModalText"></p>
-      <div class="pc-modal-actions">
-        <a id="reviewModalGoogleLink" class="pc-btn pc-btn-secondary" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x486777aac7e7b911:0x6a4de0cbe12b17a3" target="_blank" rel="noopener noreferrer">
-          View on Google Maps
-        </a>
-        <button type="button" class="pc-btn pc-btn-primary" id="doneReviewModalBtn">Close</button>
-      </div>
-    </div>
-  </div>
-
   <div class="pc-toast" id="pcToast" role="status" aria-live="polite"></div>
 
   <script>
@@ -863,107 +718,14 @@
       "use strict";
 
       /* =======================================================================
-         SELF-HOSTED GITHUB CONFIGURATION
-         When hosted on GitHub Pages, this page automatically fetches
-         ./reviews.json updated daily by GitHub Actions (zero API keys!).
+         ZERO PREDEFINED REVIEWS — 100% LIVE FROM ./reviews.json
          ======================================================================= */
       const CONFIG = {
-        PLACE_ID: "ChIJEbnnx6p3Z0gRoxcr4cvgTWo",
-        GOOGLE_MAPS_URL: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x486777aac7e7b911:0x6a4de0cbe12b17a3",
         REVIEWS_JSON_URL: "./reviews.json",
-        MIN_RATING: 4,
-        DEFAULT_SPEED_SECONDS: 42,
+        GOOGLE_MAPS_URL: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x486777aac7e7b911:0x6a4de0cbe12b17a3",
+        AUTO_POLL_MINUTES: 15,
+        DEFAULT_SPEED_SECONDS: 50,
         DEFAULT_THEME: "light"
-      };
-
-      const VERIFIED_PEARL_CARS_REVIEWS = {
-        rating: 5.0,
-        totalReviewCount: 13,
-        googleMapsUrl: CONFIG.GOOGLE_MAPS_URL,
-        lastSyncedAt: null,
-        reviews: [
-          {
-            id: "pc-real-1",
-            authorName: "Seyed Mahdi Akbarimoosavi",
-            authorPhoto: "",
-            rating: 5,
-            relativeTime: "1 month ago",
-            text: "I recently purchased a Prius Gen 3 from Pearl Cars. The whole process was transparent and smooth. Pearl Cars is a legit business as I checked the background of them. Abdul the manager is very respectful an helpful. He let me having the car checked by a mechanic on a weekend. The price was reasonable.",
-            authorUri: CONFIG.GOOGLE_MAPS_URL
-          },
-          {
-            id: "pc-real-2",
-            authorName: "Nikita Gondalia",
-            authorPhoto: "",
-            rating: 5,
-            relativeTime: "1 month ago",
-            text: "I had a great experience buying my Toyota Aqua from Pearl Cars. They are friendly, helpful and professional throughout the process. They patiently answered all my questions, and made the whole buying experience smooth and comfortable. I really appreciate their honesty, support and excellent customer service.",
-            authorUri: CONFIG.GOOGLE_MAPS_URL
-          },
-          {
-            id: "pc-real-3",
-            authorName: "Zuuzi 99 Ali",
-            authorPhoto: "",
-            rating: 5,
-            relativeTime: "1 month ago",
-            text: "I had a fantastic experience with Pearl Car Sales! I bought a 2014 Honda Fit a week ago, and the car has been running perfectly. Their customer service is exceptional—they even delivered the car right to my door as an extra courtesy. They offered a great price with a brilliant discount.",
-            authorUri: CONFIG.GOOGLE_MAPS_URL
-          },
-          {
-            id: "pc-real-4",
-            authorName: "Maida Gicevic",
-            authorPhoto: "",
-            rating: 5,
-            relativeTime: "2 months ago",
-            text: "We bought automatic honda fit car first time from Pearlcars car dealer and car is in excellent condition,we are all delighted with it.For the team,they are very genuine and kind,we left deposit last week and car was kept for us despite so many turn ups to buy car Pearl cars went above and beyond.",
-            authorUri: CONFIG.GOOGLE_MAPS_URL
-          },
-          {
-            id: "pc-real-5",
-            authorName: "Ellie Wall",
-            authorPhoto: "",
-            rating: 5,
-            relativeTime: "3 months ago",
-            text: "Absolutely delighted with my new car and the whole experience from start to finish! The service was excellent, with great communication throughout and everyone was so helpful and professional. The delivery to West Cork was smooth and hassle-free, and the car arrived exactly as described.",
-            authorUri: CONFIG.GOOGLE_MAPS_URL
-          },
-          {
-            id: "pc-real-6",
-            authorName: "Elena Staneviciute",
-            authorPhoto: "",
-            rating: 5,
-            relativeTime: "3 months ago",
-            text: "Very happy with the service. Quick response, great service and quicker deal close. Good selection of cars. Toyota i bought was in a great condition and good price. I would definitely recommend.",
-            authorUri: CONFIG.GOOGLE_MAPS_URL
-          },
-          {
-            id: "pc-real-7",
-            authorName: "Pat Campion",
-            authorPhoto: "",
-            rating: 5,
-            relativeTime: "3 months ago",
-            text: "I really recommend the team in Pearl, they are so helpful and really go above and beyond to ensure the customer gets the best experience.",
-            authorUri: CONFIG.GOOGLE_MAPS_URL
-          },
-          {
-            id: "pc-real-8",
-            authorName: "Me You",
-            authorPhoto: "",
-            rating: 5,
-            relativeTime: "4 months ago",
-            text: "I can highly recommend Pearlcars.ie. My experience with them has been consistently excellent. What really stood out to me was how helpful and supportive they were, even when I needed assistance with something that wasn't technically part of their responsibility.",
-            authorUri: CONFIG.GOOGLE_MAPS_URL
-          },
-          {
-            id: "pc-real-9",
-            authorName: "OK Serah",
-            authorPhoto: "",
-            rating: 5,
-            relativeTime: "4 months ago",
-            text: "I bought a 2016 Suzuki swift automatic gear, I got a good price and great customer service.They were kind enough to deliver the car to my house. Excellent service!",
-            authorUri: CONFIG.GOOGLE_MAPS_URL
-          }
-        ]
       };
 
       const AVATAR_COLORS = [
@@ -972,12 +734,11 @@
       ];
 
       const state = {
-        reviews: VERIFIED_PEARL_CARS_REVIEWS.reviews.slice(),
-        rating: VERIFIED_PEARL_CARS_REVIEWS.rating,
-        totalReviewCount: VERIFIED_PEARL_CARS_REVIEWS.totalReviewCount,
-        mapsUrl: VERIFIED_PEARL_CARS_REVIEWS.googleMapsUrl,
+        reviews: [],
+        rating: 0,
+        totalReviewCount: 0,
+        mapsUrl: CONFIG.GOOGLE_MAPS_URL,
         lastSyncedAt: null,
-        isLiveRepoFeed: false,
         isPaused: false,
         speedSeconds: CONFIG.DEFAULT_SPEED_SECONDS,
         theme: CONFIG.DEFAULT_THEME
@@ -987,7 +748,11 @@
         summaryRating: document.getElementById("summaryRating"),
         summaryStars: document.getElementById("summaryStars"),
         summaryCount: document.getElementById("summaryCount"),
+        marqueeViewport: document.getElementById("marqueeViewport"),
         marqueeTrack: document.getElementById("marqueeTrack"),
+        emptyStateWrap: document.getElementById("emptyStateWrap"),
+        emptyStateTitle: document.getElementById("emptyStateTitle"),
+        emptyStateText: document.getElementById("emptyStateText"),
         dataSourceDot: document.getElementById("dataSourceDot"),
         dataSourceLabel: document.getElementById("dataSourceLabel"),
         refreshReviewsBtn: document.getElementById("refreshReviewsBtn"),
@@ -998,13 +763,6 @@
         toggleThemeBtn: document.getElementById("toggleThemeBtn"),
         themeIcon: document.getElementById("themeIcon"),
         themeText: document.getElementById("themeText"),
-        reviewModalOverlay: document.getElementById("reviewModalOverlay"),
-        reviewModalAuthor: document.getElementById("reviewModalAuthor"),
-        reviewModalMeta: document.getElementById("reviewModalMeta"),
-        reviewModalText: document.getElementById("reviewModalText"),
-        reviewModalGoogleLink: document.getElementById("reviewModalGoogleLink"),
-        closeReviewModalBtn: document.getElementById("closeReviewModalBtn"),
-        doneReviewModalBtn: document.getElementById("doneReviewModalBtn"),
         toast: document.getElementById("pcToast")
       };
 
@@ -1074,7 +832,6 @@
         const safeName = escapeHtml(review.authorName);
         const safeTime = escapeHtml(review.relativeTime || "Recently");
         const safeText = escapeHtml(review.text || "");
-        const needsExpand = (review.text || "").length > 155;
         const reviewLink = escapeHtml(review.authorUri || state.mapsUrl);
 
         const avatarInner = review.authorPhoto
@@ -1082,7 +839,7 @@
           : initials;
 
         return (
-          '<article class="g-review-card" data-review-id="' + escapeHtml(review.id) + '">' +
+          '<article class="g-review-card">' +
             '<div>' +
               '<div class="g-card-top">' +
                 '<div class="g-author">' +
@@ -1097,14 +854,11 @@
                 '</div>' +
                 GOOGLE_G_SVG +
               '</div>' +
-              '<div class="g-card-stars" style="margin-top:12px;" aria-label="' + review.rating + ' out of 5 stars">' +
+              '<div class="g-card-stars" aria-label="' + review.rating + ' out of 5 stars">' +
                 getStarsMarkup(review.rating) +
               '</div>' +
-              '<div class="g-review-body" style="margin-top:10px;">' +
+              '<div class="g-review-body">' +
                 '<p class="g-review-text">' + safeText + '</p>' +
-                (needsExpand
-                  ? '<button type="button" class="g-read-more" data-expand-id="' + escapeHtml(review.id) + '">Read more</button>'
-                  : "") +
               '</div>' +
             '</div>' +
             '<div class="g-card-footer">' +
@@ -1116,68 +870,68 @@
                   '<line x1="10" y1="14" x2="21" y2="3"/>' +
                 '</svg>' +
               '</a>' +
-              '<span>Verified</span>' +
+              '<span>Google Verified</span>' +
             '</div>' +
           '</article>'
         );
       }
 
-      function renderSummary() {
+      function renderUI() {
+        if (!state.reviews.length) {
+          els.marqueeViewport.style.display = "none";
+          els.emptyStateWrap.style.display = "block";
+          els.summaryRating.textContent = "--";
+          els.summaryStars.innerHTML = getStarsMarkup(0);
+          els.summaryCount.textContent = "0";
+          els.dataSourceDot.classList.remove("is-live");
+          els.dataSourceLabel.textContent = "Waiting for live sync from GitHub Actions";
+          return;
+        }
+
+        els.emptyStateWrap.style.display = "none";
+        els.marqueeViewport.style.display = "block";
+
         const displayRating = Number(state.rating || 5.0).toFixed(1);
         els.summaryRating.textContent = displayRating;
-        els.summaryStars.innerHTML = getStarsMarkup(state.rating);
-        els.summaryStars.setAttribute("aria-label", displayRating + " out of 5 stars");
+        els.summaryStars.innerHTML = getStarsMarkup(state.rating || 5);
         els.summaryCount.textContent = String(state.totalReviewCount || state.reviews.length);
 
-        if (state.isLiveRepoFeed && state.lastSyncedAt) {
-          const d = new Date(state.lastSyncedAt);
-          const dateLabel = isNaN(d.getTime())
-            ? "Today"
-            : d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
-          els.dataSourceDot.classList.add("is-live");
-          els.dataSourceLabel.textContent =
-            "Synced 24/7 via GitHub (" + state.reviews.length + " real reviews) • Updated " + dateLabel;
-        } else {
-          els.dataSourceDot.classList.remove("is-live");
-          els.dataSourceLabel.textContent =
-            "Real Pearl Cars Google Reviews (" + state.reviews.length + " loaded) • GitHub 24/7 Sync Ready";
-        }
-      }
+        const syncedDate = state.lastSyncedAt ? new Date(state.lastSyncedAt) : null;
+        const syncText =
+          syncedDate && !isNaN(syncedDate.getTime())
+            ? syncedDate.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
+            : "Live";
 
-      function renderMarquee() {
-        const filtered = state.reviews.filter(function (r) {
-          return (Number(r.rating) || 0) >= CONFIG.MIN_RATING;
-        });
-        const list = filtered.length ? filtered : state.reviews;
+        els.dataSourceDot.classList.add("is-live");
+        els.dataSourceLabel.textContent =
+          "Live Synced (" + state.reviews.length + " complete reviews) • Last sync: " + syncText;
 
-        const cardsHtml = list.map(buildCardMarkup).join("");
+        const cardsHtml = state.reviews.map(buildCardMarkup).join("");
         els.marqueeTrack.innerHTML =
           '<div class="pc-marquee-group">' + cardsHtml + "</div>" +
           '<div class="pc-marquee-group" aria-hidden="true">' + cardsHtml + "</div>";
+
+        // Scale scroll duration slightly by review count so speed stays smooth with many reviews
+        const baseSpeed = Math.max(state.speedSeconds, state.reviews.length * 4.5);
+        document.documentElement.style.setProperty("--marquee-duration", baseSpeed + "s");
 
         const imgs = els.marqueeTrack.querySelectorAll(".g-avatar img");
         imgs.forEach(function (img) {
           img.addEventListener("error", function () {
             const parent = img.parentElement;
-            if (parent) {
-              parent.textContent = getInitials(img.getAttribute("alt") || "G");
-            }
+            if (parent) parent.textContent = getInitials(img.getAttribute("alt") || "G");
           });
         });
 
-        applyMarqueePlayback();
+        applyPlayback();
       }
 
-      function applyMarqueePlayback() {
-        document.documentElement.style.setProperty("--marquee-duration", state.speedSeconds + "s");
-        const modalOpen = els.reviewModalOverlay.classList.contains("is-open");
-
-        if (state.isPaused || modalOpen) {
+      function applyPlayback() {
+        if (state.isPaused) {
           els.marqueeTrack.classList.add("is-paused");
         } else {
           els.marqueeTrack.classList.remove("is-paused");
         }
-
         els.togglePlayBtn.setAttribute("aria-pressed", String(state.isPaused));
         els.togglePlayIcon.innerHTML = state.isPaused ? "&#9654;" : "&#10074;&#10074;";
         els.togglePlayText.textContent = state.isPaused ? "Play" : "Pause";
@@ -1186,96 +940,65 @@
       function applyTheme(theme) {
         state.theme = theme === "dark" ? "dark" : "light";
         document.documentElement.setAttribute("data-theme", state.theme);
-        if (state.theme === "dark") {
-          els.themeIcon.innerHTML = "&#9728;";
-          els.themeText.textContent = "Light";
-        } else {
-          els.themeIcon.innerHTML = "&#9790;";
-          els.themeText.textContent = "Dark";
-        }
+        els.themeIcon.innerHTML = state.theme === "dark" ? "&#9728;" : "&#9790;";
+        els.themeText.textContent = state.theme === "dark" ? "Light" : "Dark";
         try {
           localStorage.setItem("pearlcars_reviews_theme", state.theme);
         } catch (_err) {}
       }
 
-      /* ---------------- Load Self-Hosted ./reviews.json ---------------- */
-      async function loadSelfHostedFeed(manualTrigger) {
-        // Only fetch relative ./reviews.json when hosted over http/https (e.g., GitHub Pages)
+      async function fetchLiveReviewsJson(manual) {
         if (!/^https?:$/i.test(window.location.protocol)) {
-          if (manualTrigger) {
-            showToast("Upload the GitHub ZIP to enable live ./reviews.json sync!");
-          }
+          renderUI();
+          if (manual) showToast("Deploy to GitHub Pages to load live ./reviews.json");
           return;
         }
 
         try {
-          const url = CONFIG.REVIEWS_JSON_URL + "?t=" + Date.now();
-          const res = await fetch(url, { cache: "no-store" });
+          const res = await fetch(CONFIG.REVIEWS_JSON_URL + "?t=" + Date.now(), { cache: "no-store" });
           if (!res.ok) throw new Error("HTTP " + res.status);
           const data = await res.json();
-          if (data && Array.isArray(data.reviews) && data.reviews.length) {
-            state.reviews = data.reviews;
-            state.rating = Number(data.rating) || state.rating;
-            state.totalReviewCount = Number(data.totalReviewCount) || data.reviews.length;
-            state.mapsUrl = data.googleMapsUrl || state.mapsUrl;
-            state.lastSyncedAt = data.lastSyncedAt || new Date().toISOString();
-            state.isLiveRepoFeed = true;
-            renderSummary();
-            renderMarquee();
-            if (manualTrigger) {
-              showToast("Loaded " + state.reviews.length + " synced reviews from GitHub!");
-            }
+
+          state.reviews = Array.isArray(data.reviews) ? data.reviews : [];
+          state.rating = Number(data.rating) || 0;
+          state.totalReviewCount = Number(data.totalReviewCount) || state.reviews.length;
+          state.mapsUrl = data.googleMapsUrl || CONFIG.GOOGLE_MAPS_URL;
+          state.lastSyncedAt = data.lastSyncedAt || null;
+
+          renderUI();
+          if (manual) {
+            showToast(
+              state.reviews.length
+                ? "Loaded " + state.reviews.length + " live reviews!"
+                : "reviews.json is empty — run the GitHub Action once first."
+            );
           }
-        } catch (_err) {
-          if (manualTrigger) {
-            showToast("Showing Pearl Cars' 9 verified real Google reviews.");
-          }
+        } catch (err) {
+          els.emptyStateTitle.textContent = "Could Not Load reviews.json";
+          els.emptyStateText.textContent =
+            "Make sure reviews.json is in the root of your GitHub repository and the GitHub Action has run at least once.";
+          renderUI();
+          if (manual) showToast("Failed to load reviews.json: " + err.message);
         }
       }
 
-      function openReviewModal(reviewId) {
-        const review = state.reviews.find(function (r) { return r.id === reviewId; });
-        if (!review) return;
-
-        els.reviewModalAuthor.textContent = review.authorName;
-        els.reviewModalMeta.innerHTML =
-          '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
-            '<div class="g-card-stars">' + getStarsMarkup(review.rating) + "</div>" +
-            '<span style="font-size:13px;color:var(--pc-text-muted);">' + escapeHtml(review.relativeTime) + " &bull; Real Google Review</span>" +
-          "</div>";
-        els.reviewModalText.textContent = review.text;
-        els.reviewModalGoogleLink.href = review.authorUri || state.mapsUrl;
-
-        els.reviewModalOverlay.classList.add("is-open");
-        applyMarqueePlayback();
-      }
-
-      function closeReviewModal() {
-        els.reviewModalOverlay.classList.remove("is-open");
-        applyMarqueePlayback();
-      }
-
       /* ---------------- Event Listeners ---------------- */
-      els.marqueeTrack.addEventListener("click", function (e) {
-        const btn = e.target.closest("[data-expand-id]");
-        if (btn) openReviewModal(btn.getAttribute("data-expand-id"));
-      });
-
       els.refreshReviewsBtn.addEventListener("click", function () {
-        loadSelfHostedFeed(true);
+        fetchLiveReviewsJson(true);
       });
 
       els.togglePlayBtn.addEventListener("click", function () {
         state.isPaused = !state.isPaused;
-        applyMarqueePlayback();
+        applyPlayback();
       });
 
       els.speedBtns.forEach(function (btn) {
         btn.addEventListener("click", function () {
-          state.speedSeconds = Number(btn.getAttribute("data-speed")) || 42;
+          state.speedSeconds = Number(btn.getAttribute("data-speed")) || 50;
           els.speedBtns.forEach(function (b) { b.classList.remove("is-active"); });
           btn.classList.add("is-active");
-          applyMarqueePlayback();
+          const baseSpeed = Math.max(state.speedSeconds, state.reviews.length * 4.5);
+          document.documentElement.style.setProperty("--marquee-duration", baseSpeed + "s");
         });
       });
 
@@ -1283,30 +1006,19 @@
         applyTheme(state.theme === "dark" ? "light" : "dark");
       });
 
-      els.closeReviewModalBtn.addEventListener("click", closeReviewModal);
-      els.doneReviewModalBtn.addEventListener("click", closeReviewModal);
-      els.reviewModalOverlay.addEventListener("click", function (e) {
-        if (e.target === els.reviewModalOverlay) closeReviewModal();
-      });
+      /* ---------------- Init ---------------- */
+      try {
+        const savedTheme = localStorage.getItem("pearlcars_reviews_theme");
+        if (savedTheme === "dark" || savedTheme === "light") state.theme = savedTheme;
+      } catch (_err) {}
 
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") closeReviewModal();
-      });
+      applyTheme(state.theme);
+      fetchLiveReviewsJson(false);
 
-      /* ---------------- Initialize ---------------- */
-      function init() {
-        try {
-          const savedTheme = localStorage.getItem("pearlcars_reviews_theme");
-          if (savedTheme === "dark" || savedTheme === "light") state.theme = savedTheme;
-        } catch (_err) {}
-
-        applyTheme(state.theme);
-        renderSummary();
-        renderMarquee();
-        loadSelfHostedFeed(false);
-      }
-
-      init();
+      // Auto-poll ./reviews.json every 15 minutes so open pages pick up new synced reviews automatically
+      setInterval(function () {
+        fetchLiveReviewsJson(false);
+      }, CONFIG.AUTO_POLL_MINUTES * 60 * 1000);
     })();
   </script>
 </body>
