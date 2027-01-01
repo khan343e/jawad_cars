@@ -19,5 +19,5 @@ No Google Cloud API key. No SociableKIT. No monthly fees. Runs 24/7 automaticall
 6. **Show it on `pearlcars.ie`**:
    Paste this single line where you want the marquee on your site:
    ```html
-   <iframe src="https://YOUR-USERNAME.github.io/pearl-cars-reviews/" style="width:100%;height:560px;border:none;overflow:hidden;" loading="lazy" title="Pearl Cars Google Reviews"></iframe>
+   <iframe src="https://khan343e.github.io/pearl-cars-reviews/" style="width:100%;height:560px;border:none;overflow:hidden;" loading="lazy" title="Pearl Cars Google Reviews"></iframe>
    ```
