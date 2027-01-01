@@ -3,10 +3,55 @@
   "address": "Windmill View, Windmillhill, Dublin 24, D24 NWY9, Ireland",
   "placeId": "ChIJEbnnx6p3Z0gRoxcr4cvgTWo",
   "googleMapsUrl": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x486777aac7e7b911:0x6a4de0cbe12b17a3",
-  "rating": 5.0,
+  "rating": 5,
   "totalReviewCount": 13,
-  "lastSyncedAt": "2027-01-01T00:00:00.000Z",
+  "lastSyncedAt": "2027-01-01T17:50:32.165Z",
   "reviews": [
+    {
+      "id": "gmaps-0-abdulwahabna",
+      "authorName": "Abdul Wahab Najeeb",
+      "authorPhoto": "https://lh3.googleusercontent.com/a/ACg8ocJvvyOt8lnOD_UhbAbKf3QAXwKSnJzavROBfh9yCedzUwa7ng=w36-h36-p-rp-mo-br100",
+      "rating": 5,
+      "relativeTime": "4 months ago",
+      "text": "Absolutely the best service! I bought a 2016 Toyota Aqua from them, and I got the best price. The customer service was excellent from start to finish, and they were very friendly, helpful, and professional. I’m really happy with my purchase and would highly recommend them to anyone looking for a car. Great service and great people!",
+      "authorUri": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x486777aac7e7b911:0x6a4de0cbe12b17a3"
+    },
+    {
+      "id": "gmaps-1-zuuzi99ali",
+      "authorName": "Zuuzi 99 Ali",
+      "authorPhoto": "https://lh3.googleusercontent.com/a-/ALV-UjXzrnI5DR2FuKwwE0K4cVhZkjC0BlZHAvhnTf7Xsqn-V5LYLsTS=w36-h36-p-rp-mo-br100",
+      "rating": 5,
+      "relativeTime": "a month ago",
+      "text": "I had a fantastic experience with Pearl Car Sales! I bought a 2014 Honda Fit a week ago, and the car has been running perfectly. Their customer service is exceptional—they even delivered the car right to my door as an extra courtesy. They …",
+      "authorUri": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x486777aac7e7b911:0x6a4de0cbe12b17a3"
+    },
+    {
+      "id": "gmaps-2-nikitagondal",
+      "authorName": "Nikita Gondalia",
+      "authorPhoto": "https://lh3.googleusercontent.com/a/ACg8ocL8pp7byqe9K-FNGAo2bP94B-PajLqq3kWh6KgV-4_N32wUzw=w36-h36-p-rp-mo-br100",
+      "rating": 5,
+      "relativeTime": "a month ago",
+      "text": "I had a great experience buying my Toyota Aqua from Pearl Cars. They are friendly, helpful and professional throughout the process. They patiently answered all my questions, and made the whole buying experience smooth and comfortable. …",
+      "authorUri": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x486777aac7e7b911:0x6a4de0cbe12b17a3"
+    },
+    {
+      "id": "gmaps-3-meyou",
+      "authorName": "Me You",
+      "authorPhoto": "https://lh3.googleusercontent.com/a/ACg8ocKiB03QOdzA0kFc74hC09It7ZaUcsZKy_HKrqoz5jN7btSSlw=w36-h36-p-rp-mo-br100",
+      "rating": 5,
+      "relativeTime": "4 months ago",
+      "text": "I can highly recommend Pearlcars.ie. My experience with them has been consistently excellent. What really stood out to me was how helpful and supportive they were, even when I needed assistance with something that wasn’t technically part of …",
+      "authorUri": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x486777aac7e7b911:0x6a4de0cbe12b17a3"
+    },
+    {
+      "id": "gmaps-4-elenastanevi",
+      "authorName": "Elena Staneviciute",
+      "authorPhoto": "https://lh3.googleusercontent.com/a/ACg8ocI_NRUlKZ_b17Ls0DyT3q6wCpi1-tZI7Usq--OaSWz9IbhW8A=w36-h36-p-rp-mo-br100",
+      "rating": 5,
+      "relativeTime": "3 months ago",
+      "text": "Very happy with the service. Quick response, great service and quicker deal close. Good selection of cars. Toyota i bought was in a great condition and good price. I would definitely recommend.",
+      "authorUri": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x486777aac7e7b911:0x6a4de0cbe12b17a3"
+    },
     {
       "id": "pc-real-1",
       "authorName": "Seyed Mahdi Akbarimoosavi",
@@ -14,24 +59,6 @@
       "rating": 5,
       "relativeTime": "1 month ago",
       "text": "I recently purchased a Prius Gen 3 from Pearl Cars. The whole process was transparent and smooth. Pearl Cars is a legit business as I checked the background of them. Abdul the manager is very respectful an helpful. He let me having the car checked by a mechanic on a weekend. The price was reasonable.",
-      "authorUri": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x486777aac7e7b911:0x6a4de0cbe12b17a3"
-    },
-    {
-      "id": "pc-real-2",
-      "authorName": "Nikita Gondalia",
-      "authorPhoto": "",
-      "rating": 5,
-      "relativeTime": "1 month ago",
-      "text": "I had a great experience buying my Toyota Aqua from Pearl Cars. They are friendly, helpful and professional throughout the process. They patiently answered all my questions, and made the whole buying experience smooth and comfortable. I really appreciate their honesty, support and excellent customer service.",
-      "authorUri": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x486777aac7e7b911:0x6a4de0cbe12b17a3"
-    },
-    {
-      "id": "pc-real-3",
-      "authorName": "Zuuzi 99 Ali",
-      "authorPhoto": "",
-      "rating": 5,
-      "relativeTime": "1 month ago",
-      "text": "I had a fantastic experience with Pearl Car Sales! I bought a 2014 Honda Fit a week ago, and the car has been running perfectly. Their customer service is exceptional—they even delivered the car right to my door as an extra courtesy. They offered a great price with a brilliant discount.",
       "authorUri": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x486777aac7e7b911:0x6a4de0cbe12b17a3"
     },
     {
@@ -53,30 +80,12 @@
       "authorUri": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x486777aac7e7b911:0x6a4de0cbe12b17a3"
     },
     {
-      "id": "pc-real-6",
-      "authorName": "Elena Staneviciute",
-      "authorPhoto": "",
-      "rating": 5,
-      "relativeTime": "3 months ago",
-      "text": "Very happy with the service. Quick response, great service and quicker deal close. Good selection of cars. Toyota i bought was in a great condition and good price. I would definitely recommend.",
-      "authorUri": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x486777aac7e7b911:0x6a4de0cbe12b17a3"
-    },
-    {
       "id": "pc-real-7",
       "authorName": "Pat Campion",
       "authorPhoto": "",
       "rating": 5,
       "relativeTime": "3 months ago",
       "text": "I really recommend the team in Pearl, they are so helpful and really go above and beyond to ensure the customer gets the best experience.",
-      "authorUri": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x486777aac7e7b911:0x6a4de0cbe12b17a3"
-    },
-    {
-      "id": "pc-real-8",
-      "authorName": "Me You",
-      "authorPhoto": "",
-      "rating": 5,
-      "relativeTime": "4 months ago",
-      "text": "I can highly recommend Pearlcars.ie. My experience with them has been consistently excellent. What really stood out to me was how helpful and supportive they were, even when I needed assistance with something that wasn't technically part of their responsibility.",
       "authorUri": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x486777aac7e7b911:0x6a4de0cbe12b17a3"
     },
     {
